@@ -1,0 +1,17 @@
+﻿
+DisplayName                                     DisplayVersion Publisher             InstallLocation                   
+-----------                                     -------------- ---------             ---------------                   
+Alienware Command Center Package Manager        6.14.105.0     Dell Inc.                                               
+AlienwareArena                                  1.4.17         Alienware             C:\Program                        
+                                                                                     Files\Alienware\Alienware Command 
+                                                                                     Center\Subsystems\                
+Dell Core Services                              1.15.13.0      Dell, Inc.            C:\Program Files\Dell\            
+FXCoreInstaller                                 6.14.105.0     Dell                  C:\Program                        
+                                                                                     Files\Alienware\Alienware Command 
+                                                                                     Center\Subsystems\FX\             
+Microsoft .NET Host FX Resolver - 10.0.16 (x64) 80.64.63230    Microsoft Corporation                                   
+Microsoft .NET Host FX Resolver - 6.0.36 (x64)  48.144.23141   Microsoft Corporation                                   
+Microsoft .NET Host FX Resolver - 8.0.34 (x64)  64.136.61665   Microsoft Corporation                                   
+Microsoft .NET Host FX Resolver - 9.0.23 (x64)  72.92.61664    Microsoft Corporation                                   
+
+

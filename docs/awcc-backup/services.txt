@@ -1,0 +1,7 @@
+﻿
+Name                        DisplayName                     Status StartType PathName
+----                        -----------                     ------ --------- --------
+DellClientManagementService Dell Client Management Service Running Automatic         
+DellTechHub                 Dell TechHub                   Running Automatic         
+
+

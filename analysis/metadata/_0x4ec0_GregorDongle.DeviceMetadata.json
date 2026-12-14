@@ -1,0 +1,306 @@
+﻿{
+  "DeviceInfo": {
+    "VID": "0x0461",
+    "PID": "0x4ec0",
+    "Model": "0x4ec0_GregorDongle",
+    "Name": "Alienware 610M Wired/Wireless Gaming Mouse",
+    "DeviceType": 3,
+    "SupportedInterfaces": 7,
+    "SupportedKeyboardLayout": 0,
+    "ConvertPredefinedAnimation": false
+  },
+  "LigthingInfo": {
+    "MainLedID": 0,
+    "Leds": [
+      {
+        "ID": 1,
+        "Description": "Mouse Top",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 1
+      }
+    ],
+    "Groups": [],
+    "Animations": [
+      {
+        "ID": 1,
+        "Description": "Morph",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "WorkingMode": 1,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 2,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 0,
+        "Colors": [ 4293918960, 4278190335 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 2,
+        "Description": "Pulse",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "WorkingMode": 1,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 0,
+        "Colors": [ 4278251760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 4,
+        "Description": "Color",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "WorkingMode": 1,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 0,
+        "Duration": 0,
+        "Colors": [ 4278251760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 7,
+        "Description": "Breathing",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "WorkingMode": 1,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 0,
+        "Colors": [ 4278251760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 8,
+        "Description": "Spectrum",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "WorkingMode": 1,
+          "SupportsBrightnessCtrl": false,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 0,
+        "Colors": [ 4294901760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 19,
+        "Description": "Static Default Blue",
+        "Capabilities": {
+          "SupportLevel": 2,
+          "WorkingMode": 1,
+          "SupportsBrightnessCtrl": false,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 0,
+        "Duration": 1,
+        "Colors": [ 4278251760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 6,
+        "Description": "Color Wave",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 0,
+        "Colors": [ 4278251760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 20,
+        "Description": "Blue Logo",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": false,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 0,
+        "Colors": [ 4278251760 ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      }
+    ],
+    "LightingCapabilities": {
+      "SupportedEffects": 7,
+      "Tempo": [
+        {
+          "Key": "Slow",
+          "Value": 0
+        },
+        {
+          "Key": "Medium",
+          "Value": 1
+        },
+        {
+          "Key": "Fast",
+          "Value": 2
+        }
+      ],
+      "Duration": [
+        {
+          "Key": "Short",
+          "Value": 0
+        },
+        {
+          "Key": "Medium",
+          "Value": 1
+        },
+        {
+          "Key": "Long",
+          "Value": 2
+        }
+      ],
+      "BrightnessControlLevel": 3,
+      "Brightness": {
+        "Min": 0,
+        "Max": 100,
+        "Step": 10
+      },
+      "Directions": 0,
+      "Angle": {
+        "Min": 0,
+        "Max": 360,
+        "Step": 5
+      },
+      "OnKeyPressSupported": false,
+      "CanChangeBootupAnimation": false,
+      "CustomAnimationsSupport": 3
+    }
+  },
+  "MacroInfo": {
+    "NumberOfModes": 1,
+    "Colors": [],
+    "Keys": [
+      {
+        "ScanCode": 1,
+        "Name": "M1",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 9
+      },
+      {
+        "ScanCode": 2,
+        "Name": "M2",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 9
+      },
+      {
+        "ScanCode": 3,
+        "Name": "M3",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 1
+      },
+      {
+        "ScanCode": 4,
+        "Name": "M4",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 1
+      },
+      {
+        "ScanCode": 5,
+        "Name": "M5",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 1
+      },
+      {
+        "ScanCode": 9,
+        "Name": "M9",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 1
+      },
+      {
+        "ScanCode": 10,
+        "Name": "M10",
+        "Flags": 2,
+        "IsMacroModeAttached": false,
+        "KeyConfigurationType": 1
+      }
+    ],
+    "MacroCapabilities": {
+      "SupportedActions": 63,
+      "SupportsKeyPressRepetition": true,
+      "SupportsWhileToggleRepetition": true,
+      "DelayRange": {
+        "Min": 0,
+        "Max": 1000,
+        "Step": 1
+      }
+    }
+  }
+
+}
