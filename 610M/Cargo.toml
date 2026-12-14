@@ -17,6 +17,16 @@ serde = { version = "1", features = ["derive"] }
 # while we send vendor reports over the same HID device.
 hidapi = { version = "2.6", features = ["macos-shared-device"] }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# eframe is declared with default-features = false above, which disables the
+# winit x11/wayland backends. They are only needed on Linux; features are
+# additive, so this keeps the macOS/Windows builds unchanged.
+eframe = { version = "0.38", default-features = false, features = ["x11", "wayland"] }
+# The Linux backend talks to /dev/hidraw directly and discovers devices through
+# sysfs, so no system hidapi/libudev or pkg-config is needed. libc is only used
+# for poll(2) and the O_NONBLOCK/O_CLOEXEC open flags.
+libc = "0.2"
+
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.101", features = [
     "Win32_Foundation",

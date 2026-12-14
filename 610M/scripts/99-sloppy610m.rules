@@ -1,0 +1,21 @@
+# Universal access rule for the Alienware 610M (VID 0461).
+#
+# Covers both connection modes:
+#   wired mouse   0461:4E9D
+#   USB dongle    0461:4EC0
+#
+# Matches the HID parent's id/vendor and id/product attributes, which exist for
+# every hidraw child of the device (all four wired interfaces and all three
+# dongle interfaces), regardless of which hidrawN number the kernel assigns.
+# MODE="0666" works even without logind; TAG+="uaccess" additionally grants
+# access to the active user on systemd/logind systems.
+#
+# Install once:
+#   sudo cp 99-sloppy610m.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=hidraw   # or just replug the mouse
+#
+# Check with:  stat -c '%a %U:%G %n' /dev/hidraw*
+
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{id/vendor}=="0461", ATTRS{id/product}=="4e9d", MODE="0666", TAG+="uaccess"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{id/vendor}=="0461", ATTRS{id/product}=="4ec0", MODE="0666", TAG+="uaccess"

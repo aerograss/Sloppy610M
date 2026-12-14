@@ -9,11 +9,13 @@ third-party binaries are included.
 | Path | Source | Notes |
 |---|---|---|
 | `LICENSE`, `610M/LICENSE` | original `LICENSE` / `610M/LICENSE` | identical MIT text |
-| `610M/Cargo.toml`, `Cargo.lock` | original | Windows/macOS deps are target-gated; lockfile updated for `hidapi` |
-| `610M/src/*.rs` | original | GUI, device protocol, Windows/macOS/stub backends |
-| `610M/examples/*.rs` | original | macOS HID/backend diagnostics |
+| `610M/Cargo.toml`, `Cargo.lock` | updated | Windows/macOS/Linux deps are target-gated; Linux adds `libc` plus eframe `x11`/`wayland` features |
+| `610M/src/*.rs` | original + updated | GUI, device protocol, Windows/macOS/Linux/stub backends |
+| `610M/examples/*.rs` | original + updated | macOS HID/backend diagnostics and Linux `linux_probe` |
 | `610M/scripts/build-apple-silicon.sh` | added | arm64 release build helper |
+| `610M/scripts/99-sloppy610m.rules` | added | udev rule giving users access to the mouse's hidraw node |
 | `610M/README.md`, `610M/PORTING.md` | updated | build, platform support, porting guide |
+| `610M/LINUX.md` | added | tested/theoretical Linux versions, dependencies, per-distro install instructions |
 | `analysis/README.md` | updated | complete HID protocol reference; macOS status corrected |
 | `analysis/*.py` | original | standalone `aw610m.py` CLI plus probe/test scripts |
 | `analysis/metadata/*.json` | original | Snow/Tyrion/Gregor device metadata |
@@ -36,9 +38,10 @@ but are not suitable for a public GitHub repository:
 
 ## Verification
 
-- `610M`: `cargo check --all-targets` (macOS) and
-  `cargo check --target x86_64-pc-windows-gnu --all-targets` (Windows) both clean.
+- `610M`: `cargo check --all-targets` on macOS, Windows
+  (`x86_64-pc-windows-gnu`) and x86_64 Linux all clean.
 - Apple Silicon: `./610M/scripts/build-apple-silicon.sh` produced an arm64
   Mach-O release binary.
-- Runtime: wired `0461:4E9D` mouse connected from the GUI on Intel macOS;
-  info, lighting and button reads returned valid data.
+- Runtime: wired `0461:4E9D` mouse connected from the GUI on Intel macOS, and
+  via `linux_probe` on x86_64 Linux; info, lighting and button reads returned
+  valid data.

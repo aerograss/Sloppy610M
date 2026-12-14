@@ -267,9 +267,10 @@ Options `--vid` / `--pid` (hex) select another 610M variant, e.g. `4ec0`.
 
 The standalone GUI controller is called **Sloppy610M**; it is built with eframe/egui and lives in `610M/`. On Windows
 it opens the HID interface directly through the `windows` crate; on macOS it uses
-`hidapi` (IOKit/IOHIDManager) with shared device access. Linux still uses the
-stub backend. **Connect auto-detects both the wired mouse (`4E9D`) and the
-wireless dongle (`4EC0`)** and uses the detected PID in save commands.
+`hidapi` (IOKit/IOHIDManager) with shared device access; on Linux it uses the
+kernel hidraw interface (`/dev/hidrawN`) with sysfs discovery. **Connect
+auto-detects both the wired mouse (`4E9D`) and the wireless dongle (`4EC0`)**
+and uses the detected PID in save commands.
 
 ```powershell
 cd 610M
@@ -287,7 +288,7 @@ The UI uses the Catppuccin palette (Latte in light mode, Frappé in dark mode)
 with Alienware green as the accent colour, and the tab navigation has
 browser-style Back/Forward buttons (Alt+← / Alt+→). The HID protocol and UI are
 platform-independent; see `610M/PORTING.md` for the current platform support
-and the steps needed to add another backend (e.g. Linux).
+and the steps needed to add another backend.
 
 Settings are saved in `%APPDATA%\Sloppy610M\data\app.ron` and can optionally be
 **re-applied on Connect** (toggle on the Persistence tab, which also has a

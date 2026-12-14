@@ -12,6 +12,9 @@ Requirements:
 - macOS: Xcode Command Line Tools (`xcode-select --install`). No Homebrew or
   system `hidapi` is needed.
 - Windows: Visual Studio build tools (MSVC).
+- Linux: no extra system libraries are needed — the backend uses `/dev/hidraw`
+  directly. Your user must be allowed to open the mouse's hidraw node (see
+  [Linux device access](#linux-device-access) below).
 
 ```sh
 cd 610M
@@ -28,10 +31,40 @@ wireless dongle (`0461:4EC0`).
 | Windows | `backend_windows.rs` (`windows` crate, raw Win32 HID) | Fully functional (original target) |
 | macOS (Intel) | `backend_macos.rs` (`hidapi` / IOHIDManager) | Built and tested with a USB-wired 610M |
 | macOS (Apple Silicon) | same backend | Cross-compiles; needs Apple Silicon hardware for runtime testing |
+| Linux | `backend_linux.rs` (kernel hidraw via `/dev/hidraw`, sysfs discovery) | Built and tested with a USB-wired 610M; requires hidraw permissions |
 | Other | `backend_stub.rs` | Placeholder returning "not implemented" |
 
 Battery status is only reported through the dongle. Over USB the GUI shows
 "Battery asleep/plugged in"; this is expected, not an error.
+
+## Linux device access
+
+By default `/dev/hidrawN` is owned by `root:root` with mode `0600`, so a normal
+user cannot send vendor reports. Install the included **universal** udev rule
+once — it covers both the wired mouse (`0461:4E9D`) and the USB dongle
+(`0461:4EC0`), and works no matter which `hidrawN` number the kernel assigns:
+
+```sh
+sudo cp scripts/99-sloppy610m.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=hidraw   # or just replug the mouse
+```
+
+Verify it applied with `stat -c '%a %U:%G %n' /dev/hidraw*` (expect `0666`).
+The rule matches the HID parent's `id/vendor`/`id/product`, so it applies to
+all interfaces of either device, and adds `uaccess` for logind-based systems.
+
+**Important:** a one-off `sudo chmod a+rw /dev/hidraw*` only affects the nodes
+that exist at that moment. Unplugging or switching between the cable and the
+dongle creates new nodes with the default `0600` mode, so access is lost again.
+That is why the dongle can fail even after the wired mouse worked. Install the
+udev rule for a permanent fix; use `chmod` only for a quick test.
+
+No `libudev`, `pkg-config`, `hidapi` or kernel headers are required to build.
+`eframe`'s `x11`/`wayland` features are enabled only on Linux, since the
+project turns off eframe's default features to keep other platforms lean.
+See [LINUX.md](LINUX.md) for tested vs. theoretical Linux versions and
+dependency installation on Ubuntu, Arch, Fedora and other distributions.
 
 ## Minimum macOS version
 
@@ -72,11 +105,13 @@ Apple Silicon hardware, which was not available for testing here.
 
 ## Diagnostics
 
-Two macOS-only examples are included:
+Platform-specific examples are included (they compile on every target and
+print a short notice when run on the wrong OS):
 
 ```sh
-cargo run --example hid_probe      # list HID interfaces, probe C0 00
-cargo run --example backend_probe  # connect + read info/lighting/buttons
+cargo run --example hid_probe      # macOS: list HID interfaces, probe C0 00
+cargo run --example backend_probe  # macOS: connect + read info/lighting/buttons
+cargo run --example linux_probe    # Linux: enumerate hidraw + connect/read
 ```
 
 The Windows code path is unaffected; verify it with:

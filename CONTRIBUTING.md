@@ -15,12 +15,16 @@ cargo check --target x86_64-pc-windows-gnu --all-targets
 MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --target aarch64-apple-darwin --all-targets
 ```
 
-The two macOS HID diagnostics are useful when touching the backend:
+The HID diagnostics are useful when touching a backend:
 
 ```sh
-cargo run --example hid_probe
-cargo run --example backend_probe
+cargo run --example hid_probe      # macOS
+cargo run --example backend_probe  # macOS
+cargo run --example linux_probe    # Linux
 ```
+
+On Linux your user must be allowed to open the mouse's hidraw node; see
+`610M/README.md#linux-device-access`.
 
 ## Adding a platform backend
 

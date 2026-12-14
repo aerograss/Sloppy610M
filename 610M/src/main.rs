@@ -4,7 +4,9 @@
 mod backend_windows;
 #[cfg(target_os = "macos")]
 mod backend_macos;
-#[cfg(not(any(windows, target_os = "macos")))]
+#[cfg(target_os = "linux")]
+mod backend_linux;
+#[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
 mod backend_stub;
 
 mod device;
@@ -13,7 +15,9 @@ mod device;
 use backend_windows::WindowsMouse as Mouse;
 #[cfg(target_os = "macos")]
 use backend_macos::MacMouse as Mouse;
-#[cfg(not(any(windows, target_os = "macos")))]
+#[cfg(target_os = "linux")]
+use backend_linux::LinuxMouse as Mouse;
+#[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
 use backend_stub::StubMouse as Mouse;
 
 use device::{

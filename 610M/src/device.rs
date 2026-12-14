@@ -1,8 +1,8 @@
 //! Platform-independent view of the 610M HID protocol.
 //!
-//! The GUI talks only to the `MouseBackend` trait. The Windows implementation
-//! lives in `backend_windows.rs`; macOS/Linux return a friendly "unsupported"
-//! error until a backend is added (hidapi or IOHIDManager/libusb).
+//! The GUI talks only to the `MouseBackend` trait. Platform implementations
+//! live in `backend_windows.rs`, `backend_macos.rs` and `backend_linux.rs`;
+//! any other target uses the friendly "unsupported" `backend_stub.rs`.
 
 #[derive(Clone, Debug, Default)]
 pub struct DeviceInfo {

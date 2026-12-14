@@ -41,7 +41,8 @@ over USB the GUI shows "asleep/plugged in", which is expected.
 | Windows | `windows` crate / Win32 HID | Fully functional (original target) |
 | macOS (Intel) | `hidapi` / IOHIDManager | Built and tested with a USB-wired 610M |
 | macOS (Apple Silicon) | same backend | Cross-compiles; runtime test needs Apple Silicon hardware |
-| Linux and others | `backend_stub.rs` | Placeholder — contributions welcome |
+| Linux (x86_64) | `backend_linux.rs` (direct `/dev/hidraw`) | Built and tested with a USB-wired 610M; needs hidraw permissions |
+| Other | `backend_stub.rs` | Placeholder returning "not implemented" |
 
 Theoretical minimum macOS versions: **10.12 Sierra** on Intel and **11.0 Big
 Sur** on Apple Silicon (Rust toolchain floors; see `610M/README.md`). To build
