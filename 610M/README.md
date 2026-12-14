@@ -24,6 +24,31 @@ cargo run --release
 Click **Connect**; the app auto-detects the wired mouse (`0461:4E9D`) and the
 wireless dongle (`0461:4EC0`).
 
+## Release 1.0 binaries
+
+`./scripts/build-all-1.0.sh` builds every release target and writes the renamed,
+console-free GUI binaries to `dist/`:
+
+| File | Target |
+|---|---|
+| `Sloppy610M-Windows-x86_64-1.0.exe` | x86_64-pc-windows-gnu (GUI subsystem, no terminal) |
+| `Sloppy610M-macOS-x86_64-1.0` | x86_64-apple-darwin (Intel) |
+| `Sloppy610M-macOS-arm64-1.0` | aarch64-apple-darwin (Apple Silicon) |
+| `Sloppy610M-Linux-x86_64-1.0` | x86_64-unknown-linux-gnu |
+
+Linux cross-compilation uses the Zig linker wrapper in `scripts/cross/`
+(`ziglang` 0.14.1, installed with `pip install --user ziglang==0.14.1`). The
+Windows build needs a real mingw-w64 toolchain (macOS-hosted xPack build), set
+via `MINGW_BIN=/path/to/mingw/bin ./scripts/build-all-1.0.sh`; Zig provides
+`dlltool`/`ar` shims as a fallback but cannot resolve all mingw import
+libraries. The macOS binaries need no extra tooling beyond the Xcode Command
+Line Tools.
+
+For double-click launching from Finder, run `./scripts/make-macos-app.sh` after
+building; it wraps the bare executables into ad-hoc signed, quarantine-cleared
+`.app` bundles. The executables themselves have no extension by design — they
+can always be run from a terminal with `./Sloppy610M-macOS-x86_64-1.0`.
+
 ## Platform support
 
 | Platform | Backend | Status |

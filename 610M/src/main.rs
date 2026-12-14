@@ -1,4 +1,9 @@
 //! Sloppy610M — standalone controller for the Alienware 610M mouse.
+// On Windows the app is a GUI program: no console window is created.
+#![cfg_attr(windows, windows_subsystem = "windows")]
+
+/// User-facing version label for release builds.
+const APP_VERSION: &str = "1.0";
 
 #[cfg(windows)]
 mod backend_windows;
@@ -1110,6 +1115,7 @@ impl Sloppy610M {
 
     fn ui_about(&mut self, ui: &mut egui::Ui) {
         ui.label("Sloppy610M — direct HID control of the Alienware 610M mouse, without Alienware Command Center.");
+        ui.label(format!("Version {APP_VERSION}"));
         ui.add_space(6.0);
         ui.label("Protocol: 65-byte vendor HID reports (page 0xFF00, usage 1).");
         ui.label("• Lighting: subcommands 0x10 (all), 0x11 (logo), 0x12 (bars)");
@@ -1129,15 +1135,16 @@ impl Sloppy610M {
 }
 
 fn main() -> eframe::Result<()> {
+    let title = format!("Sloppy610M {APP_VERSION}");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("Sloppy610M")
+            .with_title(title.clone())
             .with_inner_size([820.0, 620.0])
             .with_min_inner_size([640.0, 420.0]),
         ..Default::default()
     };
     eframe::run_native(
-        "Sloppy610M",
+        &title,
         options,
         Box::new(|cc| Ok(Box::new(Sloppy610M::new(cc)))),
     )

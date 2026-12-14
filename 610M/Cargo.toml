@@ -1,6 +1,6 @@
 [package]
 name = "sloppy610m"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 description = "Sloppy610M — standalone controller for the Alienware 610M mouse"
 license = "MIT"

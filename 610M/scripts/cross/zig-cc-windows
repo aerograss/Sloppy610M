@@ -1,0 +1,4 @@
+#!/bin/sh
+# Cross-link x86_64-pc-windows-gnu using Zig's bundled mingw-w64 sysroot.
+# --subsystem,windows keeps the GUI free of a console window.
+exec python3 -m ziglang cc -target x86_64-windows-gnu -Wl,--subsystem,windows "$@"
