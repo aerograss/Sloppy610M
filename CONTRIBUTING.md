@@ -2,11 +2,74 @@
 
 ## Build and test
 
+Full user-facing build instructions are in [`BUILDING.md`](BUILDING.md). The
+short version for contributors, per platform:
+
+### Windows
+
+Requirements: Windows 10+, stable Rust, and the Visual Studio Build Tools with
+the *Desktop development with C++* workload (MSVC linker).
+
+```powershell
+cd 610M
+cargo check --all-targets
+cargo run --release
+```
+
+The executable is `610M\target\release\sloppy610m.exe` (GUI subsystem, no
+console window).
+
+### macOS
+
+Requirements: stable Rust and the Xcode Command Line Tools
+(`xcode-select --install`). No Homebrew or system `hidapi` is needed.
+
 ```sh
 cd 610M
 cargo check --all-targets
 cargo run --release
 ```
+
+To make the binary load on the oldest supported Intel macOS version, set the
+deployment target before building:
+
+```sh
+MACOSX_DEPLOYMENT_TARGET=10.12 cargo build --release
+```
+
+An Apple Silicon binary can be built from either architecture:
+
+```sh
+./scripts/build-apple-silicon.sh
+```
+
+### Linux
+
+Requirements: stable Rust, a kernel with `CONFIG_HIDRAW` and `hid-generic`, and
+an X11 or Wayland session. No system `hidapi`, `libudev`, `pkg-config` or
+X11/Wayland development headers are needed to build. Your user must be allowed
+to open the mouse's hidraw node — install the universal udev rule once (run
+from the `610M` directory):
+
+```sh
+sudo cp scripts/99-sloppy610m.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=hidraw   # or just replug the mouse
+```
+
+Then:
+
+```sh
+cd 610M
+cargo check --all-targets
+cargo run --release
+```
+
+A one-off `chmod` on `/dev/hidraw*` is only valid until the device is replugged;
+see `610M/README.md#linux-device-access` and `610M/LINUX.md` for details and
+distribution-specific packages.
+
+### Cross-platform checks
 
 Before sending changes, also check the platform you did not build on:
 
@@ -15,6 +78,8 @@ cargo check --target x86_64-pc-windows-gnu --all-targets
 MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --target aarch64-apple-darwin --all-targets
 ```
 
+### Diagnostics
+
 The HID diagnostics are useful when touching a backend:
 
 ```sh
@@ -22,9 +87,6 @@ cargo run --example hid_probe      # macOS
 cargo run --example backend_probe  # macOS
 cargo run --example linux_probe    # Linux
 ```
-
-On Linux your user must be allowed to open the mouse's hidraw node; see
-`610M/README.md#linux-device-access`.
 
 ## Adding a platform backend
 
